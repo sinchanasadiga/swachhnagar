@@ -1,0 +1,29 @@
+import React from 'react';
+
+export const CardGridSkeleton: React.FC<{ count?: number }> = ({ count = 6 }) => {
+  return (
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {Array.from({ length: count }).map((_, idx) => (
+        <div
+          key={idx}
+          className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm animate-pulse"
+        >
+          <div className="h-44 bg-slate-200" />
+          <div className="p-5 space-y-3">
+            <div className="flex justify-between">
+              <div className="h-5 w-28 rounded-md bg-slate-200" />
+              <div className="h-5 w-20 rounded-full bg-slate-200" />
+            </div>
+            <div className="h-5 w-4/5 rounded bg-slate-200" />
+            <div className="h-4 w-full rounded bg-slate-100" />
+            <div className="h-4 w-2/3 rounded bg-slate-100" />
+            <div className="pt-2 flex justify-between">
+              <div className="h-8 w-20 rounded-lg bg-slate-200" />
+              <div className="h-8 w-24 rounded-lg bg-slate-200" />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
